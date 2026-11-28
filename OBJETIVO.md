@@ -28,7 +28,7 @@ Que Taller de Bolsillo sea un producto comercial que funcione para emprendedores
 
 1. Página de agenda: sumar más localidades (La Punta, Potrero de los Funes, Justo Daract, Concarán, Tilisarao, Quines, Santa Rosa del Conlara) solo con fuentes verificables. *Bloqueada por ahora: el 26/11 no apareció ninguna convocatoria publicada para esas localidades. La agenda diaria las sigue buscando.*
 2. ~~Caja de feria: "precio rápido" para vender algo que no está cargado, y ventas por cantidad.~~ Hecho: las cantidades las hizo Codex y el precio rápido lo hizo Claude (PR "Caja de feria: anotar ventas sueltas con precio rápido").
-3. Caja de feria: comparar ferias ("¿en cuál me fue mejor?") con un gráfico simple.
+3. ~~Caja de feria: comparar ferias ("¿en cuál me fue mejor?") con un gráfico simple.~~ Hecho (PR #5, falta publicar).
 4. Agenda: explicar cómo anotarse en cada municipio (requisitos de habilitación y bromatología para comida), con fuente.
 5. Contenido: un post por cada feria nueva con inscripción abierta.
 6. Rubros: revisar qué buscan los emprendedores de San Luis (gastronomía, panadería, ropa, artesanías) y ajustar las cuentas de esos rubros.
@@ -44,3 +44,5 @@ Que Taller de Bolsillo sea un producto comercial que funcione para emprendedores
 - 26/11 (Claude): verificado el deploy de Codex en vivo (issue #1 cerrado). Caja de feria: venta suelta con precio rápido, probada en las dos versiones. Agenda: sin fuentes nuevas para las localidades pendientes.
 
 - 27/11 (Claude): portada con las próximas ferias (salen de ferias.json), botón "Pasalo por WhatsApp" en cada feria, archivo para agendar la feria de Juana Koslay en el celular, captura real del cierre de caja en la página del kit y sacado el enlace a la versión en inglés de la portada. Post de Juana Koslay programado en Instagram para el 27/11 a las 19:00.
+
+- 28/11 (Claude): Caja de feria compara tus ferias ("¿En cuál te fue mejor?") con barras: cuánto te dejó o perdiste cada una, cuánto vendiste y cuál fue la mejor. Probada a 360 px con cuentas a mano. El post "¿Te conviene ir?" sigue sin programar: falta el ok de la persona dueña en Buffer.
