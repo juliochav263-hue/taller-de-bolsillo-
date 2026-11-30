@@ -47,3 +47,4 @@ Que Taller de Bolsillo sea un producto comercial que funcione para emprendedores
 
 - 28/11 (Claude): Caja de feria compara tus ferias ("¿En cuál te fue mejor?") con barras: cuánto te dejó o perdiste cada una, cuánto vendiste y cuál fue la mejor. Probada a 360 px con cuentas a mano. El post "¿Te conviene ir?" sigue sin programar: falta el ok de la persona dueña en Buffer.
 - 29/11 (Claude): Caja de feria: la fecha de la feria se tomaba en hora UTC y después de las 21 quedaba con el día siguiente; ahora usa la hora del celular y se muestra como dd/mm/aaaa. Requisitos para vender comida (carnet de manipulador): bloqueado, los sitios de la norma provincial y de Villa Mercedes no están permitidos en la red del entorno.
+- 30/11 (Claude): agenda con feria nueva: Festival de cierre de la Nave Cultural (Ciudad de San Luis, domingo 6/12, 17 a 21:30, inscripción por formulario). Fuente: Agencia de Noticias San Luis, 30/11/2026.

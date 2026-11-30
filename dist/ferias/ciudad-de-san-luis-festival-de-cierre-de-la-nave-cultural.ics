@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Taller de Bolsillo//Ferias San Luis//ES
+BEGIN:VEVENT
+UID:ciudad-de-san-luis-festival-de-cierre-de-la-nave-cultural@tallerdebolsillo
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Festival de cierre de la Nave Cultural · Ciudad de San Luis
+LOCATION:Nave Cultural\, avenidas Centenario y Justo Daract\, Ciudad de San Luis\, San Luis
+DESCRIPTION:Cómo anotarte: Con el formulario de inscripción que publicaron la Nave Cultural y el Ministerio de Turismo y Cultura en sus redes. El enlace al formulario está en la nota de la fuente.\nFuente: https://agenciasanluis.com/2026/11/30/1237300-la-nave-cultural-organizo-un-festival-para-dar-clausura-a-sus-actividades-formativas/
+END:VEVENT
+END:VCALENDAR
