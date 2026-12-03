@@ -21,13 +21,13 @@
 <form id="cuenta"><div class="fields">
 <label>Lo que pagás por el puesto (si es gratis, 0)<input type="number" min="0" step="any" required value="0"></label>
 <label>Nafta, remis o colectivo, ida y vuelta<input type="number" min="0" step="any" required value="6000"></label>
-<label>Otros gastos del día (comida, bolsas, cambio)<input type="number" min="0" step="any" required value="4000"></label>
+<label>Otros gastos del día (comida, bolsas, estacionamiento)<input type="number" min="0" step="any" required value="4000"></label>
 <label>A cuánto vendés cada cosa<input type="number" min="0" step="any" required value="7000"></label>
 <label>Cuánto te sale hacer cada cosa<input type="number" min="0" step="any" required value="2800"></label>
 <label>Cuántas pensás vender<input type="number" min="0" step="1" required value="12"></label>
 </div><div class="res" role="status"><strong id="r1"></strong><p id="r2" style="margin:6px 0 0"></p></div></form>
 <p style="margin:12px 0 0">¿Querés tener estas cuentas en el celu sin internet? <a href="ferias.html" style="color:#e7efa9">Mirá el Kit para ferias</a>. Y el día de la feria, anotá cada venta con la <a href="muestras/caja-de-feria.html" style="color:#e7efa9">Caja de feria</a>.</p></section>
-<p>¿Falta tu feria o cambió algún dato? Mandanos un mensaje por Instagram a <strong>@tallerdebolsillo.ar</strong> y la sumamos.</p>
+<p>¿Falta tu feria o cambió algún dato? Mandanos un mensaje por Instagram a <a href="https://www.instagram.com/tallerdebolsillo.ar/">@tallerdebolsillo.ar</a> y la sumamos.</p>
 <p><a href="./">Ver todas las herramientas</a></p></main>
 <script>
 const botones=[...document.querySelectorAll('.filtros button')];const tarjetas=[...document.querySelectorAll('.feria')];
@@ -40,7 +40,7 @@ function cuenta(){
  if(!form.checkValidity()){r1.textContent='Completá todos los números.';r2.textContent='';return;}
  const [puesto,viaje,otros,precio,costo,cant]=[...form.querySelectorAll('input')].map(i=>i.valueAsNumber);
  const gastos=puesto+viaje+otros;const queda=precio-costo;
- if(queda<=0){r1.textContent='Así perdés plata en cada venta.';r2.textContent='Lo que cobrás no cubre lo que te sale hacerlo. Revisá el precio antes de ir.';return;}
+ if(queda<=0){const perdida=gastos-queda*cant;r1.textContent=perdida>0?'Perdés '+plata(perdida)+' en el día':'Quedás en cero';r2.textContent=queda===0?'Cada venta cubre justo el costo del producto. Si pagás puesto o viaje, ese gasto queda sin cubrir.':'Cada unidad vendida te hace perder '+plata(-queda)+'. Revisá el precio antes de ir.';return;}
  const minimo=Math.ceil(gastos/queda);const neto=queda*cant-gastos;
  r1.textContent=neto>=0?'Te quedan '+plata(neto)+' limpios':'Perdés '+plata(-neto)+' en el día';
  r2.textContent=gastos===0?'No tenés gastos fijos ese día: cada venta te deja '+plata(queda)+'.':'Con '+minimo+(minimo===1?' venta':' ventas')+' cubrís el puesto, el viaje y los otros gastos ('+plata(gastos)+'). Cada venta te deja '+plata(queda)+'.';
