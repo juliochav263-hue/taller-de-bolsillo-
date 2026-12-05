@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Taller de Bolsillo//Ferias San Luis//ES
+BEGIN:VEVENT
+UID:villa-de-merlo-feria-navidena-en-merlo@tallerdebolsillo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261209
+SUMMARY:Feria Navideña en Merlo · Villa de Merlo
+LOCATION:Mercado Merlino\, Villa de Merlo\, Villa de Merlo\, San Luis
+DESCRIPTION:Cómo anotarte: No figura en la nota: preguntá en el Paseo Municipal de Artesanos y Productores o en el Mercado Merlino.\nFuente: https://agenciasanluis.com/2026/12/03/1238615-merlo-tendra-tres-propuestas-culturales-y-recreativas-en-el-mercado-merlino/
+END:VEVENT
+END:VCALENDAR
