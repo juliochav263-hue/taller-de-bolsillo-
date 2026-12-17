@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Taller de Bolsillo//Ferias//ES
+BEGIN:VEVENT
+UID:expo-20261220@taller-de-bolsillo-ar-26.web.app
+DTSTAMP:20261217T022500Z
+DTSTART:20261220T200000Z
+DTEND:20261221T010000Z
+SUMMARY:Expo Emprendedores de fin de año
+LOCATION:Parque de las Naciones\, San Luis
+END:VEVENT
+END:VCALENDAR
