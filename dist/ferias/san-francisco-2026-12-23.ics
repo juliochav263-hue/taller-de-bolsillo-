@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Taller de Bolsillo//Ferias//ES
+BEGIN:VEVENT
+UID:san-francisco-2026-12-23@taller-de-bolsillo-ar-26.web.app
+DTSTAMP:20261222T234523Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Feria navideña y apertura de temporada
+LOCATION:Plaza Pringles - San Francisco del Monte de Oro
+DESCRIPTION:Por la noche. Horario exacto y puestos sin confirmar.
+END:VEVENT
+END:VCALENDAR

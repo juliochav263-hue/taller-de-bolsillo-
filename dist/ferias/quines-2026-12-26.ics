@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Taller de Bolsillo//Ferias//ES
+BEGIN:VEVENT
+UID:quines-2026-12-26@taller-de-bolsillo-ar-26.web.app
+DTSTAMP:20261222T234523Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Festival del Pastel Criollo
+LOCATION:Plaza Lafinur - Quines
+DESCRIPTION:Desde las 21:30. Consultá cupos y costo del puesto.
+END:VEVENT
+END:VCALENDAR
