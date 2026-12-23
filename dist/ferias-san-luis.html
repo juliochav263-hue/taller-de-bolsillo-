@@ -25,7 +25,7 @@
 <label>A cuánto vendés cada cosa<input type="number" min="0" step="any" required value="7000"></label>
 <label>Cuánto te sale hacer cada cosa<input type="number" min="0" step="any" required value="2800"></label>
 <label>Cuántas pensás vender<input type="number" min="0" step="1" required value="12"></label><label>Comisión promedio sobre cada venta (%)<input type="number" min="0" max="100" step="any" required value="0" aria-describedby="comision-ayuda"><small id="comision-ayuda">Poné 0 si cobrás todo sin comisión. Si usás QR o tarjeta, ingresá el porcentaje promedio que te descuentan.</small></label>
-</div><div class="res" role="status"><strong id="r1"></strong><p id="r2" style="margin:6px 0 0"></p></div></form>
+</div><p><button type="button" id="guardar-cuenta">Guardar mis números</button> <button type="button" id="reiniciar-cuenta">Volver al ejemplo</button></p><p id="estado-cuenta" role="status"><small>Podés guardar tus números en este dispositivo para la próxima feria.</small></p><div class="res" role="status"><strong id="r1"></strong><p id="r2" style="margin:6px 0 0"></p></div></form>
 <p style="margin:12px 0 0">¿Querés tener estas cuentas en el celu sin internet? <a href="ferias.html" style="color:#e7efa9">Mirá el Kit para ferias</a>. Y el día de la feria, anotá cada venta con la <a href="muestras/caja-de-feria.html" style="color:#e7efa9">Caja de feria</a>.</p></section>
 <p>¿Falta tu feria o cambió algún dato? Mandanos un mensaje por Instagram a <a href="https://www.instagram.com/tallerdebolsillo.ar/">@tallerdebolsillo.ar</a> y la sumamos.</p>
 <p><a href="./">Ver todas las herramientas</a></p></main>
@@ -45,5 +45,28 @@ function cuenta(){
  r1.textContent=neto>=0?'Te quedan '+plata(neto)+' limpios':'Perdés '+plata(-neto)+' en el día';
  r2.textContent=gastos===0?'No tenés gastos fijos ese día: cada venta te deja '+plata(queda)+'.':'Con '+minimo+(minimo===1?' venta':' ventas')+' cubrís el puesto, el viaje y los otros gastos ('+plata(gastos)+'). Cada venta te deja '+plata(queda)+'.';
 }
+const camposCuenta=[...form.querySelectorAll('input')];
+const claveCuenta='tdb-feria-cuenta-v1';
+const estadoCuenta=document.querySelector('#estado-cuenta');
+try {
+ const guardado=JSON.parse(localStorage.getItem(claveCuenta));
+ if(Array.isArray(guardado)&&guardado.length===camposCuenta.length&&guardado.every(v=>typeof v==='string')){
+   camposCuenta.forEach((campo,i)=>campo.value=guardado[i]);
+   if(!form.checkValidity())form.reset();
+   else estadoCuenta.textContent='Se recuperaron tus números guardados.';
+ }
+}catch{}
+document.querySelector('#guardar-cuenta').addEventListener('click',()=>{
+ if(!form.checkValidity()){form.reportValidity();return;}
+ try{
+   localStorage.setItem(claveCuenta,JSON.stringify(camposCuenta.map(campo=>campo.value)));
+   estadoCuenta.textContent='Guardado en este dispositivo.';
+ }catch{estadoCuenta.textContent='No se pudo guardar en este navegador.';}
+});
+document.querySelector('#reiniciar-cuenta').addEventListener('click',()=>{
+ form.reset();cuenta();
+ try{localStorage.removeItem(claveCuenta);estadoCuenta.textContent='Volviste a los números de ejemplo. Se borraron los datos guardados.';}
+ catch{estadoCuenta.textContent='Volviste a los números de ejemplo. No se pudo borrar el guardado.';}
+});
 form.addEventListener('input',cuenta);form.addEventListener('submit',e=>e.preventDefault());cuenta();
 </script></body></html>
