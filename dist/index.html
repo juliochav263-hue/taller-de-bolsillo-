@@ -14,13 +14,19 @@ const buttons = [...document.querySelectorAll('[data-query]')];
 const count = document.querySelector('#count');
 const empty = document.querySelector('#empty');
 const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const palabrasComunes = new Set(["de","del","la","las","el","los","y","para","mi","un","una","tengo","soy","hago","vendo","emprendimiento","negocio"]);
+function coincide(texto,palabra) {
+  if(texto.includes(palabra)) return true;
+  if(palabra.length>4 && palabra.endsWith("es") && texto.includes(palabra.slice(0,-2))) return true;
+  return palabra.length>3 && palabra.endsWith("s") && texto.includes(palabra.slice(0,-1));
+}
 function search() {
   const query = normalize(input.value);
-  const words = query.split(/\s+/).filter(Boolean);
+  const words = query.split(/[^a-z0-9]+/).filter(word=>word&&!palabrasComunes.has(word));
   let shown = 0;
   for (const card of cards) {
     const searchable = normalize(card.dataset.search);
-    card.hidden = !words.every(word => searchable.includes(word));
+    card.hidden = !words.every(word => coincide(searchable,word));
     shown += Number(!card.hidden);
   }
   count.textContent = shown === 1 ? '1 rubro encontrado' : shown + ' rubros encontrados';
