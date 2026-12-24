@@ -19,7 +19,7 @@ h1,h2{line-height:1.02;font-family:"Instrument Serif",Georgia,serif;font-weight:
 <a href="../index.html">Volver al catálogo</a>
 <p class="status">Demo interactiva · Emprendimientos</p><h1>¿Cuándo tengo que reponer?</h1><p>Te dice con cuántas unidades en el estante tenés que pedirle al proveedor para no quedarte sin nada.</p>
 <form id="tool" class="form" data-slug="stock-seguro">
-<div class="fields"><label>Cuántas vendés por día<input type="number" required min="0" max="1000000000000" step="any" value="8" data-value="Cuántas vendés por día"></label><label>Cuántos días tarda el proveedor<input type="number" required min="0" max="1000000000000" step="any" value="5" data-value="Cuántos días tarda el proveedor"></label><label>Cuántas querés tener de reserva<input type="number" required min="0" max="1000000000000" step="any" value="16" data-value="Cuántas querés tener de reserva"></label></div><output id="result" aria-live="polite" data-label="Pedí cuando te queden">Calculando…</output>
+<div class="fields"><label>Cuántas vendés por día<input type="number" required min="0" max="1000000000000" step="any" value="8" data-value="Cuántas vendés por día"></label><label>Cuántos días tarda el proveedor<input type="number" required min="0" max="1000000000000" step="any" value="5" data-value="Cuántos días tarda el proveedor"></label><label>Cuántas querés tener de reserva<input type="number" required min="0" max="1000000000000" step="any" value="16" data-value="Cuántas querés tener de reserva"></label><label>Cuántas tenés ahora (opcional)<input type="number" min="0" max="1000000000000" step="any" placeholder="Stock que te queda" data-value="Stock actual"></label></div><output id="result" aria-live="polite" data-label="Pedí cuando te queden">Calculando…</output><p id="stock-accion" role="status"></p>
 <small>Usá lo que vendés en un día normal. Si se viene una fecha fuerte (fiestas, Día de la Madre), hacé la cuenta de nuevo.</small><div class="actions"><button type="button" id="example" class="secondary">Restaurar ejemplo</button></div>
 </form><p class="status">Los números se procesan en tu dispositivo.</p><section class="notice"><strong>Incluida en el Kit para ferias · $4.900 ARS</strong><p>Esta cuenta viene en el kit junto con las otras dos cuentas para la feria: cuántas vender para cubrir el día, a cuánto vender cada unidad de la tanda y cuándo reponer. Andan en el celu sin internet y podés guardar tus números. Pagás con Mercado Pago y Wecito te manda el archivo por email cuando se confirma el pago.</p><div class="actions"><a href="https://wecito.com/tallerdebolsillo/p/kit-para-ferias-costos-precios-y-stock?utm_source=taller&amp;utm_medium=herramienta&amp;utm_campaign=kit_ferias&amp;utm_content=stock-seguro" style="display:inline-block;padding:12px 16px;border-radius:9px;background:#d9f39a;color:#202a27;font-weight:750;text-decoration:none">Comprar el kit en Wecito</a> <a href="../ferias.html">Ver qué incluye</a></div></section></main><script>function tournament(teams, courts, minutes, breaks) {
   if (teams < 2 || !Number.isInteger(Math.log2(teams)) || !Number.isInteger(courts) || courts < 1) return NaN;
@@ -33,6 +33,7 @@ h1,h2{line-height:1.02;font-family:"Instrument Serif",Georgia,serif;font-weight:
 const form = document.querySelector('#tool');
 const inputs = Array.from(form.querySelectorAll('[data-value]'));
 const result = document.querySelector('#result');
+const accion = document.querySelector('#stock-accion');
 const download = document.querySelector('#csv');
 const format = new Intl.NumberFormat('es-AR',{maximumFractionDigits:2});
 function calculate() {
@@ -45,6 +46,11 @@ function calculate() {
 function update() {
   const value = calculate();
   result.textContent = value === null ? 'Revisá los valores y sus límites.' : result.dataset.label + ' · ' + format.format(value);
+  const stock=inputs[3].valueAsNumber;
+  if(value===null||!Number.isFinite(stock))accion.textContent='';
+  else if(value===0)accion.textContent='Con estos números, no necesitás reponer por ahora.';
+  else if(stock<=value)accion.textContent='Pedí reposición ahora: te quedan '+format.format(stock)+' y el punto de pedido es '+format.format(value)+'.';
+  else accion.textContent='Todavía tenés '+format.format(stock-value)+' unidades por encima del punto de pedido.';
   if (download) download.disabled = value === null;
 }
 form.addEventListener('input',update);
