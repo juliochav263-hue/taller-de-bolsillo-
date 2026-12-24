@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Taller de Bolsillo//Ferias//ES
+BEGIN:VEVENT
+UID:potrero-20261227@taller-de-bolsillo-ar-26.web.app
+DTSTAMP:20261224T051714Z
+DTSTART:20261227T210000Z
+DTEND:20261228T010000Z
+SUMMARY:Paseo de Artesanos Laura Amaya
+LOCATION:Av. del Circuito y A9 - Potrero de los Funes
+DESCRIPTION:Consultá disponibilidad y condiciones del puesto.
+URL:https://agenda.sanluis.gov.ar/eventos/public/2384
+END:VEVENT
+END:VCALENDAR
