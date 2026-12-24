@@ -3,23 +3,29 @@
 
 .tool{width:min(720px,100% - 36px);margin:34px auto}.tool h1{font:clamp(2.1rem,6vw,3.5rem)/1.06 Georgia,serif;margin-bottom:12px}.tool label{font-weight:720;display:block}.tool input{width:100%;padding:9px;border:1px solid #91a08d;border-radius:8px;margin-top:4px;font:inherit}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.result{background:#eaf0c9;padding:14px;border-radius:9px;margin-top:16px}.result p{margin:4px 0}@media(max-width:520px){.fields{grid-template-columns:1fr}}
 .breakdown{list-style:none;padding:0;margin:10px 0 0}.breakdown li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid #cfd8a9}.breakdown li strong{white-space:nowrap}.result h2{font:1.15rem system-ui,sans-serif;margin:14px 0 2px}.next{margin-top:18px}
-</style></head><body><nav><div class="wrap"><a class="brand" href="../"><i aria-hidden="true">TB</i>Taller de Bolsillo</a></div></nav><main class="tool"><a href="../">Volver al buscador de rubros</a><h1>Actualizar precios cuando suben los costos</h1><p>¿Te aumentó el proveedor? Poné cuánto y te dice a cuánto tenés que vender ahora para no perder.</p><form class="card"><div class="fields"><label>A cuánto vendés hoy ($)<input type="number" min="0" max="1000000000" step="any" required value="10000"></label><label>Lo que te sale cada uno hoy ($)<input type="number" min="0" max="1000000000" step="any" required value="5000"></label><label>Cuánto te aumentaron (%)<input type="number" min="0" max="1000000000" step="any" required value="15"></label><label>Comisión por cobrar (%)<input type="number" min="0" max="1000000000" step="any" required value="8"></label></div><div class="result" role="status"><strong id="result"></strong><p id="detail"></p><ul class="breakdown" id="breakdown"></ul></div></form><p class="next">¿Todavía no tenés precio armado? Empezá por <a href="cuanto-cobro.html">¿Cuánto cobro?</a></p><p class="status">Los datos quedan en tu navegador. Los valores son supuestos de planificación.</p></main><script>
+</style></head><body><nav><div class="wrap"><a class="brand" href="../"><i aria-hidden="true">TB</i>Taller de Bolsillo</a></div></nav><main class="tool"><a href="../">Volver al buscador de rubros</a><h1>Actualizar precios cuando suben los costos</h1><p>¿Te aumentó el proveedor? Poné cuánto y te dice a cuánto tenés que vender ahora para no perder.</p><form class="card"><div class="fields"><label>A cuánto vendés hoy ($)<input type="number" min="0" max="1000000000" step="any" required value="10000"></label><label>Lo que te sale cada uno hoy ($)<input type="number" min="0" max="1000000000" step="any" required value="5000"></label><label>Cuánto te aumentaron (%)<input type="number" min="0" max="1000000000" step="any" required value="15"></label><label>Comisión por cobrar hoy (%)<input type="number" min="0" max="99.99" step="any" required value="8"></label><label>Nueva comisión de cobro (%)<input type="number" min="0" max="99.99" step="any" placeholder="Dejá vacío si no cambió"></label></div><div class="result" role="status"><strong id="result"></strong><p id="detail"></p><ul class="breakdown" id="breakdown"></ul></div></form><p class="next">¿Todavía no tenés precio armado? Empezá por <a href="cuanto-cobro.html">¿Cuánto cobro?</a></p><p class="status">Los datos quedan en tu navegador. Los valores son supuestos de planificación.</p></main><script>
 function calculate(values){
- const [price,cost,rise,commission]=values;
+ const [price,cost,rise,commission,changedCommission]=values;
+ const newCommission=Number.isFinite(changedCommission)?changedCommission:commission;
  if(price<=0) return ['El precio actual tiene que ser mayor que cero.','',[]];
- if(commission>=100) return ['La comisión debe ser menor que 100%.','',[]];
+ if(commission>=100||newCommission>=100) return ['La comisión debe ser menor que 100%.','',[]];
  const keep=1-commission/100;
+ const newKeep=1-newCommission/100;
  const newCost=cost*(1+rise/100);
  const profit=price*keep-cost;
- const minimum=up(newCost/keep);
- if(profit<=0) return ['Con el precio actual ya no cubrís el costo y la comisión.',
+ const minimum=up(newCost/newKeep);
+ if(profit<=0) return [profit===0?'Con el precio actual cubrís los costos justo.':'Con el precio actual ya no cubrís el costo y la comisión.',
   'Precio mínimo para cubrir el nuevo costo: '+money(minimum)+'. Usá «¿Cuánto cobro?» para armar un precio con ganancia.',
   [['Nuevo costo por unidad',money(newCost)],['Precio mínimo sin ganancia',money(minimum)]]];
- const keepPercent=up(price*(1+rise/100));
- const keepPesos=up((newCost+profit)/keep);
- const without=price*keep-newCost;
+ const margin=profit/price;
+ const keepPercent=newCommission===commission?up(price*(1+rise/100)):newCost>0&&newKeep>margin?up(newCost/(newKeep-margin)):null;
+ const keepPesos=up((newCost+profit)/newKeep);
+ const without=price*newKeep-newCost;
+ if(keepPercent===null) return ['Tu nuevo precio · '+money(keepPesos),
+  'Con la nueva comisión no podés conservar el porcentaje anterior; este precio mantiene la misma ganancia en pesos.',
+  [['Nuevo costo por unidad',money(newCost)],['Precio para que te queden los mismos pesos',money(keepPesos)],['Ganancia si no cambiás el precio',money(without)]]];
  return ['Tu nuevo precio · '+money(keepPercent),
-  'Con ese precio seguís ganando lo mismo en proporción ('+number(100*profit/price)+'% de cada venta). Si no podés subir tanto, no bajes de '+money(keepPesos)+': ahí te siguen quedando los mismos pesos que hoy.',
+  'Con ese precio seguís ganando lo mismo en proporción ('+number(100*profit/price)+'% de cada venta). Si preferís conservar la ganancia en pesos, el precio es '+money(keepPesos)+'; ahí te siguen quedando los mismos pesos que hoy.',
   [['Nuevo costo por unidad',money(newCost)],['Precio para ganar lo mismo en proporción',money(keepPercent)],['Precio para que te queden los mismos pesos',money(keepPesos)],['Ganancia actual por unidad',money(profit)],['Ganancia si no cambiás el precio',money(without)],['Cambio en tu ganancia si no subís',number(100*(without-profit)/profit)+'%']]];
 }
 const form=document.querySelector('form');
